@@ -84,7 +84,9 @@ Library provides for this use case the interface [GetStatusListToken](lib/src/co
 val getStatusListToken: GetStatusListToken = GetStatusListToken.usingJwt(
     clock = Clock.System,
     httpClient = HttpClient(), // Just an example, remember to close the client when you're done!
-    verifyStatusListTokenSignature = VerifyStatusListTokenJwtSignature.Ignore, // Not for production
+    verifyStatusListTokenSignature = VerifyStatusListTokenJwtSignature { statusListToken, at ->
+        TODO("Verify Status List Token signature per ecosystem requirements")
+    }, // Provide your ecosystem specific signature verification implementation
     allowedClockSkew = 5.minutes // Allow 5 minutes of clock skew (requires import: kotlin.time.Duration.Companion.minutes)
 )
 
